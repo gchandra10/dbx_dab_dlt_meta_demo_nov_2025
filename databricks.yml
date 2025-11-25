@@ -1,0 +1,48 @@
+
+bundle:
+  name: dbx_dab_dlt_meta_demo_nov_2025
+  uuid: 42a9acac-1073-4e9b-8516-b819ea15b995
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    artifacts:
+      dltmeta_conf:
+        path: .
+        files:
+          - source: ./conf/onboarding.yml
+          - source: ./conf/silver_query_people.json
+          - source: ./conf/expectations.json
+          - source: ./fixtures/people.csv
+      
+    workspace:
+      host: https://adb-984752964297111.11.azuredatabricks.net
+      root_path: /Workspace/Users/ganesh.chandra@databricks.com/.bundle/${bundle.name}/${bundle.target}
+      artifact_path: /Volumes/${var.catalog}/${var.schema}/conf_files/${workspace.current_user.short_name}
+    variables:
+      catalog: gannychan
+      schema: rawdata
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-984752964297111.11.azuredatabricks.net
+      root_path: /Workspace/Users/ganesh.chandra@databricks.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: gannychan
+      schema: rawdata
+    permissions:
+      - user_name: ganesh.chandra@databricks.com
+        level: CAN_MANAGE

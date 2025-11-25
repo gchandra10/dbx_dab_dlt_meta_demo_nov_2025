@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    sample_job:
+      name: gc_sample_job
+
+      tasks:
+        - task_key: onboard_bronze_silver_tables
+          python_wheel_task:
+            package_name: dlt_meta
+            entry_point: run
+            named_parameters:
+              database: "gannychan.rawdata"
+              onboarding_file_path: /Volumes/${var.catalog}/${var.schema}/conf_files/${workspace.current_user.short_name}/.internal/onboarding.yml
+              bronze_dataflowspec_table: "gc_bronze_people_dataflowspec"
+              silver_dataflowspec_table: "gc_silver_people_dataflowspec"
+              uc_enabled: "True"
+              import_author: "ganesh.chandra@databricks.com"
+              version: "v1"
+              onboard_layer: bronze_silver
+              overwrite: "True"
+              env: ${bundle.target}
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - dlt-meta

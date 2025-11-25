@@ -1,0 +1,72 @@
+[
+    {
+        "data_flow_id": "001",
+        "data_flow_group": "dab_people",
+
+        "source_system": "Manual_Download",
+        "source_format": "cloudFiles",
+
+        "source_details": {
+            "source_path_dev": "/Volumes/gannychan/rawdata/conf_files/ganesh_chandra/.internal/people.csv",
+            "source_metadata": {
+                "include_autoloader_metadata_column": "True",
+                "autoloader_metadata_col_name": "source_metadata",
+                "select_metadata_cols": {
+                    "input_file_name": "_metadata.file_name",
+                    "input_file_path": "_metadata.file_path"
+                }
+            }         
+        },
+
+        "bronze_database_dev": "gannychan.rawdata",
+        "bronze_table": "people_bronze_gc",
+        "bronze_quarantine_table": "people_bronze_quarantine_gc",
+        "bronze_cluster_by": ["country"],
+
+        "bronze_table_properties" : {
+            "pipelines.autoOptimize.managed": "true", 
+            "pipelines.reset.allowed": "true",
+            "delta.autoOptimize.optimizeWrite": "true",
+            "delta.autoOptimize.autoCompact": "true",
+            "delta.tuneFileSizesForRewrites": "true",
+            "delta.columnMapping.mode": "name",
+            "delta.checkpointRetentionDuration": "30 days",
+            "delta.deletedFileRetentionDuration": "30 days",
+            "delta.logRetentionDuration": "30 days",
+            "clusterByAuto" : "true"
+        },
+
+        "bronze_reader_options": {
+            "cloudFiles.format": "csv",
+            "cloudFiles.inferColumnTypes": "true",
+            "cloudFiles.rescuedDataColumn": "_rescued_data"
+        },
+
+        "silver_database_dev": "gannychan.rawdata",
+
+        "silver_table": "people_silver_gc",
+        "silver_cluster_by": ["country"],
+
+        "silver_table_properties" : {
+            "pipelines.autoOptimize.managed": "true", 
+            "pipelines.reset.allowed": "true",
+            "delta.autoOptimize.optimizeWrite": "true",
+            "delta.autoOptimize.autoCompact": "true",
+            "delta.tuneFileSizesForRewrites": "true",
+            "delta.columnMapping.mode": "name",
+            "delta.checkpointRetentionDuration": "30 days",
+            "delta.deletedFileRetentionDuration": "30 days",
+            "delta.logRetentionDuration": "30 days"
+        },
+
+        "silver_transformation_json_dev": "/Volumes/gannychan/rawdata/conf_files/ganesh_chandra/.internal/silver_query_people.json",
+
+        "silver_cdc_apply_changes": {
+            "keys": [
+                "id"
+            ],
+            "sequence_by": "id",
+            "scd_type": "1"
+        }
+    }
+]

@@ -1,0 +1,18 @@
+[
+    {
+        "target_table": "people_silver_gc",
+        "select_exp": [
+            "id",
+            "md5(concat_ws('-',firstName, middleName, lastName,gender,birthDate,ssn)) as row_id",
+            "firstName as first_name",
+            "middleName as middle_name",
+            "lastName as last_name",
+            "gender as gender",
+            "birthDate as birth_date",
+            "ssn as ssn",
+            "salary as salary",
+            "country as country",
+            "_rescued_data"
+        ]
+    }
+]
